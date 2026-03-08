@@ -1,0 +1,51 @@
+pipeline {
+  agent any
+
+  environment {
+    MAVEN_OPTS             = '-Xmx1024m'
+    SPRING_PROFILES_ACTIVE = 'qa'
+  }
+
+  stages {
+    stage('Checkout') {
+      steps {
+        checkout scm
+        sh 'git rev-parse --short HEAD'
+      }
+    }
+
+    stage('Build') {
+      steps {
+        sh 'mvn -q -DskipTests=true clean install'
+      }
+    }
+
+    stage('API Tests') {
+      steps {
+        sh 'mvn -q -pl api-tests -am test'
+      }
+    }
+
+    stage('UI Tests') {
+      steps {
+        sh 'mvn -q -pl ui-tests -am test -Dspring.profiles.active=qa'
+      }
+    }
+
+    stage('Reports') {
+      steps {
+        sh '''
+          mkdir -p target/allure-results || true
+        '''
+        archiveArtifacts artifacts: 'target/**', allowEmptyArchive: true
+      }
+    }
+  }
+
+  post {
+    always {
+      junit 'api-tests/target/cucumber-reports/*.xml'
+      junit 'ui-tests/target/cucumber-reports/*.xml'
+    }
+  }
+}

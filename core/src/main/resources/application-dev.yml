@@ -1,0 +1,7 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+api:
+  base-url: https://fakestoreapi.com

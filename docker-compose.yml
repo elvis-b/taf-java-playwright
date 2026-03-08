@@ -1,0 +1,25 @@
+services:
+  jenkins:
+    build: .
+    container_name: ecommerce-jenkins
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    ipc: host
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - $HOME/.m2:/root/.m2
+
+  allure:
+    image: frankescobar/allure-docker-service
+    container_name: ecommerce-allure
+    ports:
+      - "5050:5050"
+    environment:
+      - CHECK_RESULTS_EVERY_SECONDS=10
+    volumes:
+      - ./target/allure-results:/app/allure-results
+
+volumes:
+  jenkins_home:
