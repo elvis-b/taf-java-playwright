@@ -43,6 +43,7 @@ public class CheckoutSteps {
 
     @When("I complete the checkout")
     public void iCompleteTheCheckout() {
+        cartPage.proceedToCheckout();
         checkoutPage = new CheckoutPage(hooks.getPage());
         checkoutPage.fillInfo("John", "Doe", "12345");
         checkoutPage.finish();
