@@ -1,12 +1,7 @@
 package com.ecommerce.ui.steps;
 
-import com.ecommerce.framework.config.ApiProperties;
-import com.ecommerce.framework.testdata.TestDataManager;
-import com.ecommerce.ui.config.PlaywrightConfig;
 import io.cucumber.spring.CucumberContextConfiguration;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Bean;
 import org.springframework.test.context.ContextConfiguration;
 
 /**
