@@ -4,36 +4,45 @@ import com.microsoft.playwright.Page;
 
 public class CheckoutPage extends BasePage {
 
+    // Selectors
+    private static final String FIRST_NAME_INPUT = "[data-test=\"firstName\"]";
+    private static final String LAST_NAME_INPUT = "[data-test=\"lastName\"]";
+    private static final String POSTAL_CODE_INPUT = "[data-test=\"postalCode\"]";
+    private static final String CONTINUE_BUTTON = "[data-test=\"continue\"]";
+    private static final String FINISH_BUTTON = "[data-test=\"finish\"]";
+    private static final String CONFIRMATION_HEADER = ".complete-header";
+    private static final String ERROR_MESSAGE = "[data-test=\"error\"]";
+
     public CheckoutPage(Page page) {
         super(page);
     }
 
     public void fillInfo(String first, String last, String zip) {
-        locator("[data-test=\"firstName\"]").fill(first);
-        locator("[data-test=\"lastName\"]").fill(last);
-        locator("[data-test=\"postalCode\"]").fill(zip);
-        locator("[data-test=\"continue\"]").click();
+        locator(FIRST_NAME_INPUT).fill(first);
+        locator(LAST_NAME_INPUT).fill(last);
+        locator(POSTAL_CODE_INPUT).fill(zip);
+        locator(CONTINUE_BUTTON).click();
         waitForLoad();
     }
 
     public void finish() {
-        locator("[data-test=\"finish\"]").click();
+        locator(FINISH_BUTTON).click();
         waitForLoad();
     }
 
     public String getConfirmation() {
-        return locator(".complete-header").innerText();
+        return locator(CONFIRMATION_HEADER).innerText();
     }
 
     public String getErrorMessage() {
-        if (locator("[data-test=\"error\"]").isVisible()) {
-            return locator("[data-test=\"error\"]").innerText();
+        if (locator(ERROR_MESSAGE).isVisible()) {
+            return locator(ERROR_MESSAGE).innerText();
         }
         return null;
     }
 
     public boolean verifyCheckoutError() {
-        return locator("[data-test=\"error\"]").isVisible();
+        return locator(ERROR_MESSAGE).isVisible();
     }
 
 }
