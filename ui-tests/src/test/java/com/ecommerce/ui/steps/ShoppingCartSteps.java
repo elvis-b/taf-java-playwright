@@ -50,4 +50,14 @@ public class ShoppingCartSteps {
         assertThat(cartPage.getItems()).contains(selectedItem);
     }
 
+    @When("I remove the item from the cart")
+    public void iRemoveTheItemFromTheCart() {
+        cartPage.removeItem(selectedItem);
+    }
+
+    @Then("the cart should be empty")
+    public void theCartShouldBeEmpty() {
+        assertThat(cartPage.getItems()).isEmpty();
+    }
+
 }

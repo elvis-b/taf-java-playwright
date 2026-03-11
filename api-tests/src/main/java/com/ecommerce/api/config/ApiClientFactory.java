@@ -10,6 +10,7 @@ import com.ecommerce.api.interceptors.LoggingInterceptor;
 import com.ecommerce.api.interceptors.RetryInterceptor;
 import com.ecommerce.framework.config.ApiProperties;
 import com.ecommerce.framework.testdata.ApiCleanupObserver;
+import com.ecommerce.framework.testdata.TestDataFactory;
 import com.ecommerce.framework.testdata.TestDataManager;
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
@@ -24,7 +25,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 @Configuration
-@ComponentScan(basePackages = "com.ecommerce.api.stories")
+@ComponentScan(basePackages = {"com.ecommerce.api.stories", "com.ecommerce.framework.testdata"})
 @EnableConfigurationProperties(ApiProperties.class)
 public class ApiClientFactory {
 
@@ -35,21 +36,12 @@ public class ApiClientFactory {
         this.apiProperties = apiProperties;
     }
 
-    /**
-     * Updates the bearer token used by the {@link AuthInterceptor}.
-     *
-     * @param token new bearer token
-     */
+    /** Updates the bearer token used by the auth interceptor. */
     public void setToken(String token) {
         tokenHolder.set(token);
     }
 
-    /**
-     * Creates the shared OkHttp client with all configured interceptors.
-     *
-     * @return configured HTTP client
-     */
-
+    /** Builds the shared OkHttp client with all configured interceptors. */
     @Bean
     public OkHttpClient okHttpClient() {
         HttpLoggingInterceptor httpLoggingInterceptor = new HttpLoggingInterceptor();
@@ -67,13 +59,7 @@ public class ApiClientFactory {
                 .build();
     }
 
-    /**
-     * Creates the shared Retrofit instance used by all service clients.
-     *
-     * @param okHttpClient configured HTTP client
-     * @return Retrofit instance
-     */
-
+    /** Builds the shared Retrofit instance used by all service clients. */
     @Bean
     public Retrofit retrofit(OkHttpClient okHttpClient) {
         return new Retrofit.Builder()
@@ -106,6 +92,11 @@ public class ApiClientFactory {
     @Bean
     public TestDataManager testDataManager() {
         return new TestDataManager();
+    }
+
+    @Bean
+    public TestDataFactory testDataFactory() {
+        return new TestDataFactory();
     }
 
     @Bean

@@ -20,13 +20,20 @@ public class LoginSteps {
     private CucumberHooks hooks;
 
     private InventoryPage inventoryPage;
+    private LoginPage loginPage;
 
     @When("I log in with valid credentials")
     public void iLogInWithValidCredentials() {
         Page page = hooks.getPage();
-        LoginPage loginPage = new LoginPage(page);
+        loginPage = new LoginPage(page);
         loginPage.login(uiProperties.getDefaultUser(), uiProperties.getDefaultPassword());
         inventoryPage = new InventoryPage(page);
+    }
+
+    @When("I log in with username {string} and password {string}")
+    public void iLogInWithUsernameAndPassword(String username, String password) {
+        loginPage = new LoginPage(hooks.getPage());
+        loginPage.login(username, password);
     }
 
     @Then("I should see the inventory page")
@@ -34,4 +41,11 @@ public class LoginSteps {
         assertThat(inventoryPage.getProducts()).isNotEmpty();
     }
 
+    @Then("I should see a login error message")
+    public void iShouldSeeALoginErrorMessage() {
+        assertThat(loginPage.verifyLoginError())
+                .as("Expected a login error to be visible")
+                .isTrue();
+        assertThat(loginPage.getErrorMessage()).isNotBlank();
+    }
 }

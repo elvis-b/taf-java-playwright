@@ -1,6 +1,7 @@
 package com.ecommerce.ui.steps;
 
 import com.ecommerce.framework.config.UiProperties;
+import com.ecommerce.framework.testdata.TestDataFactory;
 import com.ecommerce.ui.hooks.CucumberHooks;
 import com.ecommerce.ui.pages.CartPage;
 import com.ecommerce.ui.pages.CheckoutPage;
@@ -14,10 +15,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * Step definitions for checkout scenarios.
- */
-
 public class CheckoutSteps {
 
     @Autowired
@@ -25,6 +22,9 @@ public class CheckoutSteps {
 
     @Autowired
     private CucumberHooks hooks;
+
+    @Autowired
+    private TestDataFactory testDataFactory;
 
     private CartPage cartPage;
     private CheckoutPage checkoutPage;
@@ -44,8 +44,19 @@ public class CheckoutSteps {
     public void iCompleteTheCheckout() {
         cartPage.proceedToCheckout();
         checkoutPage = new CheckoutPage(hooks.getPage());
-        checkoutPage.fillInfo("John", "Doe", "12345");
+        checkoutPage.fillInfo(
+                testDataFactory.randomFirstName(),
+                testDataFactory.randomLastName(),
+                testDataFactory.randomPostalCode()
+        );
         checkoutPage.finish();
+    }
+
+    @When("I proceed to checkout with first name {string} last name {string} and postal code {string}")
+    public void iProceedToCheckoutWith(String firstName, String lastName, String postalCode) {
+        cartPage.proceedToCheckout();
+        checkoutPage = new CheckoutPage(hooks.getPage());
+        checkoutPage.fillInfo(firstName, lastName, postalCode);
     }
 
     @Then("I should see a confirmation message")
@@ -53,5 +64,12 @@ public class CheckoutSteps {
         String confirmation = checkoutPage.getConfirmation();
         assertThat(confirmation).isNotBlank();
     }
-}
 
+    @Then("I should see a checkout error message")
+    public void iShouldSeeACheckoutErrorMessage() {
+        assertThat(checkoutPage.verifyCheckoutError())
+                .as("Expected a checkout error to be visible")
+                .isTrue();
+        assertThat(checkoutPage.getErrorMessage()).isNotBlank();
+    }
+}

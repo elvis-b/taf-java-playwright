@@ -14,6 +14,7 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
 
         <spring.boot.version>3.2.5</spring.boot.version>
+        <datafaker.version>2.1.0</datafaker.version>
         <playwright.version>1.44.0</playwright.version>
         <cucumber.version>7.18.1</cucumber.version>
         <retrofit.version>2.11.0</retrofit.version>
@@ -97,6 +98,12 @@
                 <groupId>com.squareup.okhttp3</groupId>
                 <artifactId>logging-interceptor</artifactId>
                 <version>${okhttp.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>net.datafaker</groupId>
+                <artifactId>datafaker</artifactId>
+                <version>${datafaker.version}</version>
             </dependency>
 
             <dependency>

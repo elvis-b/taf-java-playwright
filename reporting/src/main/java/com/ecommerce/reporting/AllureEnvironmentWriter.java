@@ -10,10 +10,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/**
- * Writes Allure environment.properties files based on configuration.
- */
-
 public final class AllureEnvironmentWriter {
 
     private AllureEnvironmentWriter() {

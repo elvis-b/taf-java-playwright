@@ -24,11 +24,6 @@ public class AuthSteps {
 
     private String token;
 
-    /**
-     * Executes an authentication request using the API.
-     *
-     * @throws IOException when the API call fails
-     */
     @When("I authenticate via the API")
     public void iAuthenticateViaTheApi() throws IOException {
         Map<String, Object> body = new HashMap<>();
@@ -46,9 +41,6 @@ public class AuthSteps {
         apiClientFactory.setToken(token);
     }
 
-    /**
-     * Asserts that a token value was returned by the API.
-     */
     @Then("I receive a valid token")
     public void iReceiveAValidToken() {
         assertThat(token).isNotBlank();

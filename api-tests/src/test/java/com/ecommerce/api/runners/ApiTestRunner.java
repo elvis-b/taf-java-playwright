@@ -8,13 +8,10 @@ import org.junit.platform.suite.api.Suite;
 import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
 import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 
-/**
- * JUnit 5 suite runner for API Cucumber features.
- */
 @Suite
 @IncludeEngines("cucumber")
 @SelectClasspathResource("features")
-@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.ecommerce.api")
+@ConfigurationParameter(key = GLUE_PROPERTY_NAME, value = "com.ecommerce.api.steps,com.ecommerce.api.hooks")
 @ConfigurationParameter(
         key = PLUGIN_PROPERTY_NAME,
         value = "pretty, io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm, html:target/cucumber-reports/api-report.html,json:target/cucumber-reports/api-report.json,junit:target/cucumber-reports/api-report.xml"

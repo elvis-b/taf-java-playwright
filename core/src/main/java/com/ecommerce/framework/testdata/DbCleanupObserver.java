@@ -7,8 +7,15 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 /**
- * DbCleanupObserver is responsible for managing cleanup actions related to database operations during tests. It implements the TestDataObserver interface and provides a mechanism to register cleanup actions that will be executed after the test scenario is completed.
- * This class ensures that any database changes made during the test are properly cleaned up, preventing side effects on subsequent tests and maintaining data integrity.
+ * Cleanup observer for database state created during tests.
+ * <p>
+ * Register a cleanup action anywhere a story or step writes to the DB:
+ * {@code dbCleanupObserver.registerCleanupAction(() -> userRepository.deleteById(createdUser.getId()));}
+ * <p>
+ * The TestDataManager will drain and run all registered actions at the end of each scenario.
+ * <p>
+ * Note: no DB-backed stories exist yet — this is intentional scaffolding.
+ * The "no usages" warning on registerCleanupAction will go away once the first DB story is added.
  */
 
 public class DbCleanupObserver implements TestDataObserver {

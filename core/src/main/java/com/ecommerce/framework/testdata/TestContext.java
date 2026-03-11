@@ -1,16 +1,20 @@
 package com.ecommerce.framework.testdata;
 
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Context object shared with test data observers during cleanup.
- * The context can hold scenario-level metadata such as scenario name,
- * tags, or arbitrary attributes required by cleanup implementations.
- *
+ * Shared scenario-level context passed to cleanup observers.
+ * Holds the scenario name and any arbitrary attributes set by steps or stories.
+ * Scoped to "cucumber-glue" so the same instance is shared across all step classes
+ * within a scenario, including the hooks that trigger cleanup.
  */
-
+@Component
+@Scope("cucumber-glue")
 public class TestContext {
 
     private String scenarioName;

@@ -2,6 +2,7 @@ package com.ecommerce.ui.hooks;
 
 import com.ecommerce.framework.config.ApiProperties;
 import com.ecommerce.framework.config.UiProperties;
+import com.ecommerce.framework.testdata.ScenarioContext;
 import com.ecommerce.framework.testdata.TestContext;
 import com.ecommerce.framework.testdata.TestDataManager;
 import com.ecommerce.reporting.AllureEnvironmentWriter;
@@ -31,9 +32,14 @@ public class CucumberHooks {
     @Autowired
     private TestDataManager testDataManager;
 
+    @Autowired
+    private ScenarioContext scenarioContext;
+
+    @Autowired
+    private TestContext testContext;
+
     private BrowserContext context;
     private Page page;
-    private final TestContext testContext = new TestContext();
 
     @Before(order = 1)
     public void beforeScenario(Scenario scenario) {
@@ -58,6 +64,7 @@ public class CucumberHooks {
         }
 
         testDataManager.cleanup(testContext);
+        scenarioContext.clear();
 
         if (context != null) {
             context.close();

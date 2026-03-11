@@ -2,6 +2,7 @@ package com.ecommerce.ui.config;
 
 import com.ecommerce.framework.config.ApiProperties;
 import com.ecommerce.framework.config.UiProperties;
+import com.ecommerce.framework.testdata.TestDataFactory;
 import com.ecommerce.framework.testdata.TestDataManager;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
@@ -13,7 +14,7 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @EnableConfigurationProperties({UiProperties.class, ApiProperties.class})
-@ComponentScan(basePackages = "com.ecommerce.ui")
+@ComponentScan(basePackages = {"com.ecommerce.ui", "com.ecommerce.framework.testdata"})
 public class PlaywrightConfig {
 
     private final UiProperties uiProperties;
@@ -25,6 +26,11 @@ public class PlaywrightConfig {
     @Bean
     public TestDataManager testDataManager() {
         return new TestDataManager();
+    }
+
+    @Bean
+    public TestDataFactory testDataFactory() {
+        return new TestDataFactory();
     }
 
     @Bean(destroyMethod = "close")

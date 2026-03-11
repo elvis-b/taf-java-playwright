@@ -25,5 +25,15 @@ public class CheckoutPage extends BasePage {
         return locator(".complete-header").innerText();
     }
 
+    public String getErrorMessage() {
+        if (locator("[data-test=\"error\"]").isVisible()) {
+            return locator("[data-test=\"error\"]").innerText();
+        }
+        return null;
+    }
+
+    public boolean verifyCheckoutError() {
+        return locator("[data-test=\"error\"]").isVisible();
+    }
 
 }
