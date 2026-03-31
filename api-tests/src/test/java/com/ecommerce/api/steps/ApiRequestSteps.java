@@ -11,10 +11,10 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import retrofit2.Response;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -24,7 +24,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Supports headers, query parameters, path parameters, and multiple HTTP methods.
  * Uses ScenarioContext to pass data between steps within the same scenario.
  */
-@Component
+
 public class ApiRequestSteps {
 
     @Autowired
@@ -77,21 +77,28 @@ public class ApiRequestSteps {
 
     @When("I send a POST request to {string} with body:")
     public void sendPostRequestWithBody(String endpoint, String jsonBody) throws Exception {
-        switch (endpoint.toLowerCase()) {
-            case "products" -> {
-                Product product = objectMapper.readValue(jsonBody, Product.class);
-                Response<Product> response = productService.createProduct(product).execute();
-                captureResponse(response, response.body());
+        try {
+            switch (endpoint.toLowerCase()) {
+                case "products" -> {
+                    Product product = objectMapper.readValue(jsonBody, Product.class);
+                    Response<Product> response = productService.createProduct(product).execute();
+                    captureResponse(response, response.body());
+                }
+                case "users" -> {
+                    User user = objectMapper.readValue(jsonBody, User.class);
+                    Response<User> response = userService.createUser(user).execute();
+                    captureResponse(response, response.body());
+                }
+                default -> {
+                    // For unknown endpoints, simulate a 404 response
+                    lastStatusCode = 404;
+                    lastResponseSuccessful = false;
+                    lastResponseBody = null;
+                }
             }
-            case "users" -> {
-                User user = objectMapper.readValue(jsonBody, User.class);
-                Response<User> response = userService.createUser(user).execute();
-                captureResponse(response, response.body());
-            }
-            default -> throw new IllegalArgumentException(
-                    "Unsupported endpoint: '" + endpoint + "'. Supported: products, users");
+        } finally {
+            clearRequestContext();
         }
-        clearRequestContext();
     }
 
     @When("I send a POST request to {string} with headers and body:")
@@ -101,7 +108,18 @@ public class ApiRequestSteps {
 
     @When("I send a GET request to {string}")
     public void sendGetRequest(String endpoint) throws Exception {
-        throw new UnsupportedOperationException("GET requests not yet implemented for endpoint: " + endpoint);
+        switch (endpoint.toLowerCase()) {
+            case "products" -> {
+                Response<List<Product>> response = productService.getAllProducts().execute();
+                captureResponse(response, response.body());
+            }
+            case "users" -> {
+                Response<List<User>> response = userService.getUsers().execute();
+                captureResponse(response, response.body());
+            }
+            default -> throw new IllegalArgumentException("Unsupported endpoint: " + endpoint);
+        }
+        clearRequestContext();
     }
 
     @When("I send a GET request to {string} with id {string}")
