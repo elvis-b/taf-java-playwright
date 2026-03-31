@@ -1,6 +1,13 @@
-# E-Commerce Test Automation Framework
+# E-Commerce Test Automation Framework - Java | Spring Boot | Playwright | Cucumber
 
-A production-ready, scalable test automation framework built with **Java 21**, **Spring Boot**, **Cucumber BDD**, **Playwright**, and **Retrofit** — covering both API and UI layers. Designed to grow with the product: adding a new microservice or UI flow requires minimal scaffolding.
+[![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://openjdk.java.net/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![Playwright](https://img.shields.io/badge/Playwright-1.44.0-45ba4b.svg)](https://playwright.dev/)
+[![Cucumber](https://img.shields.io/badge/Cucumber-7.18.1-23d96c.svg)](https://cucumber.io/)
+
+> **Production-ready test automation framework** covering API and UI layers with Spring Boot, Cucumber BDD, Playwright, and Retrofit. Features enterprise design patterns, CI/CD integration, and comprehensive Allure reporting.
+
+📖 **[Read the Full Technical Article](https://www.elvisbucatariu.com/blog/ecommerce-test-automation-framework)** - Deep dive into architecture, design patterns, and implementation details.
 
 ---
 
@@ -15,6 +22,31 @@ A production-ready, scalable test automation framework built with **Java 21**, *
 | CI/CD | Jenkins + Docker | Fully containerised pipeline |
 
 ---
+
+
+## ⚡ Quick Start
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/taf-java-playwright.git
+cd taf-java-playwright
+
+# Run all tests
+mvn clean test
+
+# Run specific test suites
+mvn -pl api-tests -am test          # API tests only
+mvn -pl ui-tests -am test           # UI tests only
+
+# Run against specific environment
+mvn test -Dspring.profiles.active=qa
+
+# Start CI/CD infrastructure
+docker-compose up -d                 # Jenkins on :8080, Allure on :5050
+```
+
+---
+
 
 ## Project Structure
 
@@ -63,6 +95,43 @@ Spring's dependency injection flows naturally into Cucumber step definitions. Ev
 - `@Value` / `@ConfigurationProperties` bind config cleanly to typed POJOs (`ApiProperties`, `UiProperties`).
 
 ---
+
+
+## 🎨 Design Patterns
+
+### 1. Observer Pattern - Automatic Cleanup
+
+```java
+// No manual cleanup needed - observers handle it automatically
+@After
+public void cleanup() {
+    testDataManager.notifyObservers(); // All test data deleted
+}
+```
+
+### 2. Builder Pattern - Readable Test Data
+
+```java
+// Only specify what matters for your test
+User user = UserBuilder.aUser()
+    .withEmail("test@example.com")
+    .withRole(ADMIN)
+    .build(); // Other fields auto-generated
+```
+
+### 3. Spring DI
+
+```java
+// No 'new' keyword, no static variables - fully testable
+@Autowired private UserService userService;
+@Autowired private PlaywrightPage page;
+@Autowired private TestContext context;
+```
+
+### Other Patterns
+- **Factory Pattern** - Centralized client and object creation
+- **Page Object Model** - Maintainable, encapsulated UI logic
+- **Strategy Pattern** - Configurable test execution strategies
 
 ## CI/CD: Jenkins + Docker
 
