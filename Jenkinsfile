@@ -1,6 +1,11 @@
 pipeline {
   agent any
 
+  triggers {
+    // Poll SCM every 2 minutes for changes (H/2 means every 2 minutes with hash distribution)
+    pollSCM('H/2 * * * *')
+  }
+
   environment {
     MAVEN_OPTS             = '-Xmx1024m'
     SPRING_PROFILES_ACTIVE = 'qa'
