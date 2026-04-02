@@ -28,7 +28,7 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/taf-java-playwright.git
+git clone https://github.com/elvis-b/taf-java-playwright.git
 cd taf-java-playwright
 
 # Run all tests
