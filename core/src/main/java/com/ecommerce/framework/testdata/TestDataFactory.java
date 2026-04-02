@@ -142,6 +142,10 @@ public class TestDataFactory {
         return faker().internet().password(8, 16);
     }
 
+    public String randomPhoneNumber() {
+        return faker().phoneNumber().phoneNumber();
+    }
+
     public BigDecimal randomPrice(double min, double max) {
         double raw = ThreadLocalRandom.current().nextDouble(min, max);
         return BigDecimal.valueOf(raw).setScale(2, RoundingMode.HALF_UP);
