@@ -181,6 +181,13 @@ public class ApiRequestSteps {
         lastStatusCode = response.code();
         lastResponseSuccessful = response.isSuccessful();
         lastResponseBody = body;
+        // Log response for debugging
+        if (!response.isSuccessful() && response.errorBody() != null) {
+            try {
+                System.err.println("API Error: " + response.errorBody().string());
+            } catch (Exception ignored) {
+            }
+        }
     }
 
     private void clearRequestContext() {
