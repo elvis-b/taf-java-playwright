@@ -39,6 +39,7 @@ public class RetryInterceptor implements Interceptor {
                     return response;
                 } else {
                     LOGGER.warn("Request failed with status {}. Retrying attempt {}/{}", response.code(), attempt + 1, maxAttempts);
+                    response.close(); // OkHttp refuses the next proceed() while this one is open
                 }
             } catch (IOException e) {
                 if (attempt >= maxAttempts - 1) {

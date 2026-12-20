@@ -1,5 +1,6 @@
 # E-Commerce Test Automation Framework - Java | Spring Boot | Playwright | Cucumber
 
+[![Tests](https://github.com/elvis-b/taf-java-playwright/actions/workflows/tests.yml/badge.svg)](https://github.com/elvis-b/taf-java-playwright/actions/workflows/tests.yml)
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://openjdk.java.net/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![Playwright](https://img.shields.io/badge/Playwright-1.44.0-45ba4b.svg)](https://playwright.dev/)
@@ -19,7 +20,7 @@
 | UI Tests | Playwright (Java) + Cucumber | End-to-end browser automation |
 | Core | Spring Boot + DataFaker | Shared models, config, test data, utilities |
 | Reporting | Allure + Cucumber HTML | Aggregated test reports |
-| CI/CD | Jenkins + Docker | Fully containerised pipeline |
+| CI/CD | GitHub Actions, Jenkins + Docker | API and UI suites on every pull request; containerised Jenkins pipeline |
 
 ---
 
@@ -133,7 +134,9 @@ User user = UserBuilder.aUser()
 - **Page Object Model** - Maintainable, encapsulated UI logic
 - **Strategy Pattern** - Configurable test execution strategies
 
-## CI/CD: Jenkins + Docker
+## CI/CD: GitHub Actions and Jenkins + Docker
+
+GitHub Actions runs the API and UI suites in parallel on every pull request, on pushes to `main` and once a week, and keeps the Cucumber and Allure results as artifacts. Jenkins runs the same suites in containers:
 
 The whole pipeline runs in Docker — no local setup needed on a CI agent.
 
