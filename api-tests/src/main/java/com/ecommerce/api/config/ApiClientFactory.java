@@ -3,6 +3,7 @@ package com.ecommerce.api.config;
 import com.ecommerce.api.clients.AuthService;
 import com.ecommerce.api.clients.CartService;
 import com.ecommerce.api.clients.ProductService;
+import com.ecommerce.api.clients.RawApiService;
 import com.ecommerce.api.clients.UserService;
 import com.ecommerce.api.interceptors.AuthInterceptor;
 import com.ecommerce.api.interceptors.CorrelationInterceptor;
@@ -87,6 +88,11 @@ public class ApiClientFactory {
     @Bean
     public AuthService authService(Retrofit retrofit) {
         return retrofit.create(AuthService.class);
+    }
+
+    @Bean
+    public RawApiService rawApiService(Retrofit retrofit) {
+        return retrofit.create(RawApiService.class);
     }
 
     @Bean

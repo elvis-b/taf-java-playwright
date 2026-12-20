@@ -1,9 +1,12 @@
 package com.ecommerce.framework.models;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import java.math.BigDecimal;
 /**
  * Simple product domain model shared across API and UI tests.
  */
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Product {
 
     private Long id;
@@ -11,6 +14,7 @@ public class Product {
     private String description;
     private BigDecimal price;
     private String category;
+    private String image;
 
     public Long getId() {
         return id;
@@ -52,6 +56,11 @@ public class Product {
         this.category = category;
     }
 
+    public String getImage() {
+        return image;
+    }
 
-
+    public void setImage(String image) {
+        this.image = image;
+    }
 }

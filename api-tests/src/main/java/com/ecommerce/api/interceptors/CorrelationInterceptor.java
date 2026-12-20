@@ -20,6 +20,9 @@ public class CorrelationInterceptor implements Interceptor {
     @Override
     public Response intercept(Chain chain) throws IOException {
         Request original = chain.request();
+        if (original.header(HEADER_NAME) != null) {
+            return chain.proceed(original);
+        }
         String correlationId = UUID.randomUUID().toString();
 
         Request requestWithHeader = original.newBuilder()
